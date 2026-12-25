@@ -3,6 +3,7 @@
 // (see components/ProjectArt). Demo videos go in S3 behind CloudFront; set
 // `video` (and optionally `poster`) to their URLs once uploaded.
 
+import carOverviewSchematic from '../assets/projects/car-overview-schematic.webp'
 import carSafetySchematic from '../assets/projects/car-safety-schematic.png'
 import hawkeyePortrait from '../assets/projects/hawkeye-portrait.jpg'
 import marioTitle from '../assets/projects/mario-title.png'
@@ -89,6 +90,7 @@ export const PROJECTS: Project[] = [
     art: 'car',
     repo: 'https://github.com/cameronjim/fast-car',
     schematics: [
+      { src: carOverviewSchematic, caption: 'High level overview' },
       { src: carSafetySchematic, caption: 'Safety system wiring (perfboard)' },
     ],
     featured: true,
