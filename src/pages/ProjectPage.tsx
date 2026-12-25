@@ -154,6 +154,38 @@ function ProjectPage() {
           )}
         </div>
 
+        {project.schematics && (
+          <section className="mt-16">
+            <h2 className="font-hand text-3xl font-extrabold">Schematics</h2>
+            <div className="mt-8 space-y-12">
+              {project.schematics.map((schematic) => (
+                <figure key={schematic.src} className="relative bg-base-100 p-3">
+                  <Tape className="-top-3 -left-3 -rotate-12" />
+                  <Tape className="-top-3 -right-3 rotate-12" />
+                  <SketchBorder />
+                  {/* opens the full-size image, since the labels get small on a phone */}
+                  <a
+                    href={schematic.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative block"
+                  >
+                    <img
+                      src={schematic.src}
+                      alt={schematic.caption}
+                      loading="lazy"
+                      className="w-full"
+                    />
+                  </a>
+                  <figcaption className="relative mt-2 text-center font-scrawl text-2xl">
+                    {schematic.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {project.tags.length > 0 && (
           <ul className="mt-10 flex flex-wrap gap-x-2 gap-y-3">
             {project.tags.map((tag) => (

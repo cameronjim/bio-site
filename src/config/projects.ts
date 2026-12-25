@@ -3,6 +3,7 @@
 // (see components/ProjectArt). Demo videos go in S3 behind CloudFront; set
 // `video` (and optionally `poster`) to their URLs once uploaded.
 
+import carSafetySchematic from '../assets/projects/car-safety-schematic.png'
 import hawkeyePortrait from '../assets/projects/hawkeye-portrait.jpg'
 import marioTitle from '../assets/projects/mario-title.png'
 import nbaIqStats from '../assets/projects/nba-iq-stats.jpg'
@@ -38,6 +39,8 @@ export interface Project {
   video?: string
   poster?: string
   screenshots?: Screenshot[]
+  // Wiring diagrams, shown full width below the write-up so the labels stay readable.
+  schematics?: Screenshot[]
   // A screenshot for the project card, shown instead of the doodle. Any shape works:
   // ProjectThumbnail fills the panel with widescreen shots and frames the rest whole.
   thumbnail?: string
@@ -85,6 +88,9 @@ export const PROJECTS: Project[] = [
     ],
     art: 'car',
     repo: 'https://github.com/cameronjim/fast-car',
+    schematics: [
+      { src: carSafetySchematic, caption: 'Safety system wiring (perfboard)' },
+    ],
     featured: true,
   },
   {
