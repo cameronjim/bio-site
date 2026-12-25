@@ -1,12 +1,19 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { PROJECTS, findProject } from '../config/projects'
+import {
+  PROJECTS,
+  findProject,
+  type Project,
+  type ProjectSection,
+  type SectionFigure,
+} from '../config/projects'
 import SiteLayout from '../components/sketch/SiteLayout'
 import SketchBorder from '../components/sketch/SketchBorder'
 import SketchButton from '../components/sketch/SketchButton'
-import CircledTag from '../components/sketch/CircledTag'
 import Tape from '../components/sketch/Tape'
+import PlaceholderFrame from '../components/PlaceholderFrame'
 import ProjectArt from '../components/ProjectArt'
+import ProjectStats from '../components/ProjectStats'
 
 const LINK_CLASS = 'decoration-wavy underline-offset-4 hover:underline'
 
@@ -51,8 +58,76 @@ function DemoVideo({ src, poster }: DemoVideoProps) {
   )
 }
 
-// One page per project at /projects/:slug — the link to send someone for a
-// demo: video up top, then the write-up, stack and links.
+interface FigureProps {
+  figure: SectionFigure
+  art: Project['art']
+}
+
+// Full width, since the diagrams are full of small labels. Clicking opens the original,
+// because those labels are still too small to read on a phone.
+function Figure({ figure, art }: FigureProps) {
+  if (!figure.src) {
+    return (
+      <div className="mt-8">
+        <PlaceholderFrame art={art} label={`${figure.caption}, coming soon`} />
+      </div>
+    )
+  }
+  return (
+    <figure className="relative mt-8 bg-base-100 p-3">
+      <SketchBorder />
+      <a href={figure.src} target="_blank" rel="noopener noreferrer" className="relative block">
+        <img src={figure.src} alt={figure.caption} loading="lazy" className="w-full" />
+      </a>
+      <figcaption className="relative mt-2 text-center font-hand text-base-content/75">
+        {figure.caption} · tap to enlarge
+      </figcaption>
+    </figure>
+  )
+}
+
+interface SectionProps {
+  section: ProjectSection
+  art: Project['art']
+}
+
+function Section({ section, art }: SectionProps) {
+  return (
+    <section>
+      <h2 className="font-hand text-2xl font-extrabold sm:text-3xl">{section.title}</h2>
+      <div className="mt-3 max-w-2xl space-y-4 text-lg leading-relaxed text-base-content/80">
+        {section.body.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+      {section.figure && <Figure figure={section.figure} art={art} />}
+    </section>
+  )
+}
+
+interface ProjectLinksProps {
+  project: Project
+}
+
+function ProjectLinks({ project }: ProjectLinksProps) {
+  return (
+    <div className="mt-10 flex flex-wrap gap-4">
+      {project.live && (
+        <SketchButton href={project.live} primary>
+          {project.liveLabel ?? 'live'}
+        </SketchButton>
+      )}
+      {project.repo && (
+        <SketchButton href={project.repo} external>
+          view the code ↗
+        </SketchButton>
+      )}
+    </div>
+  )
+}
+
+// One page per project at /projects/:slug — the link to send someone for a demo: what it
+// is, the video, measured results, then short headed sections.
 function ProjectPage() {
   const { slug } = useParams<{ slug: string }>()
   const project = findProject(slug)
@@ -71,21 +146,25 @@ function ProjectPage() {
     )
   }
 
-  const index = PROJECTS.indexOf(project)
-  const next = PROJECTS.slice(index + 1).concat(PROJECTS.slice(0, index)).find((p) => !p.draft)
+  const next = PROJECTS.find((p) => !p.unlisted && p !== project)
 
   return (
     <SiteLayout title={project.title}>
       <article className="mx-auto max-w-4xl px-6 pt-10 pb-24">
-        <Link to="/projects" className={`font-hand text-base-content/70 ${LINK_CLASS}`}>
-          ← all projects
+        <Link to="/" className={`font-hand text-base-content/70 ${LINK_CLASS}`}>
+          ← home
         </Link>
         <header className="mt-6 flex items-end justify-between gap-6">
           <div>
             <p className="font-scrawl text-3xl text-primary">{project.note}</p>
-            <h1 className="font-hand text-4xl leading-tight font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="font-hand text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">
               {project.title}
             </h1>
+            {project.sections && (
+              <p className="mt-4 max-w-2xl text-xl leading-relaxed text-base-content/80">
+                {project.summary}
+              </p>
+            )}
           </div>
           <ProjectArt
             art={project.art}
@@ -94,25 +173,34 @@ function ProjectPage() {
           />
         </header>
 
-        <div className="relative mt-10">
-          {!project.video && <Tape className="-top-3 -left-3 -rotate-12" />}
-          {!project.video && <Tape className="-top-3 -right-3 rotate-12" />}
+        <div className="mt-10">
           {project.video ? (
             <DemoVideo src={project.video} poster={project.poster} />
-          ) : (
-            <div className="relative flex aspect-video flex-col items-center justify-center gap-4">
-              <span className="sketch-hatch sketch-clip absolute inset-0 bg-base-100" />
+          ) : project.thumbnail ? (
+            <div className="relative bg-base-100 p-3">
               <SketchBorder />
-              <ProjectArt
-                art={project.art}
-                className="relative h-1/3 w-auto text-base-content/40"
-              />
-              <p className="relative font-scrawl text-2xl text-base-content/60">
-                demo video coming soon
-              </p>
+              <img src={project.thumbnail} alt={`${project.title} screenshot`} className="w-full" />
             </div>
+          ) : (
+            <PlaceholderFrame art={project.art} label="demo video, coming soon" />
           )}
         </div>
+
+        {project.sections && <ProjectLinks project={project} />}
+
+        {project.stats && (
+          <div className="mt-12">
+            <ProjectStats stats={project.stats} />
+          </div>
+        )}
+
+        {project.sections && (
+          <div className="mt-16 space-y-16">
+            {project.sections.map((section) => (
+              <Section key={section.title} section={section} art={project.art} />
+            ))}
+          </div>
+        )}
 
         {project.screenshots && (
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -135,12 +223,14 @@ function ProjectPage() {
           </div>
         )}
 
-        <div className="mt-14 grid gap-12 md:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-5 text-lg leading-relaxed text-base-content/80">
-            {project.writeup.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+        <div className={`mt-14 grid gap-12 ${project.writeup ? 'md:grid-cols-[1.6fr_1fr]' : ''}`}>
+          {project.writeup && (
+            <div className="space-y-5 text-lg leading-relaxed text-base-content/80">
+              {project.writeup.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          )}
           {project.stack.length > 0 && (
             <aside className="relative rotate-1 self-start bg-secondary/25 p-6 shadow-sm">
               <Tape className="-top-3 left-1/2 w-16 -translate-x-1/2" />
@@ -154,58 +244,7 @@ function ProjectPage() {
           )}
         </div>
 
-        {project.schematics && (
-          <section className="mt-16">
-            <h2 className="font-hand text-3xl font-extrabold">Schematics</h2>
-            <div className="mt-8 space-y-12">
-              {project.schematics.map((schematic) => (
-                <figure key={schematic.src} className="relative bg-base-100 p-3">
-                  <Tape className="-top-3 -left-3 -rotate-12" />
-                  <Tape className="-top-3 -right-3 rotate-12" />
-                  <SketchBorder />
-                  {/* opens the full-size image, since the labels get small on a phone */}
-                  <a
-                    href={schematic.src}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="relative block"
-                  >
-                    <img
-                      src={schematic.src}
-                      alt={schematic.caption}
-                      loading="lazy"
-                      className="w-full"
-                    />
-                  </a>
-                  <figcaption className="relative mt-2 text-center font-scrawl text-2xl">
-                    {schematic.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {project.tags.length > 0 && (
-          <ul className="mt-10 flex flex-wrap gap-x-2 gap-y-3">
-            {project.tags.map((tag) => (
-              <CircledTag key={tag} label={tag} />
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          {project.live && (
-            <SketchButton href={project.live} primary>
-              {project.liveLabel ?? 'live'} ↗
-            </SketchButton>
-          )}
-          {project.repo && (
-            <SketchButton href={project.repo} external>
-              view the code ↗
-            </SketchButton>
-          )}
-        </div>
+        {!project.sections && <ProjectLinks project={project} />}
 
         {next && (
           <Link

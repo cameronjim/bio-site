@@ -1,6 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
-import ProjectsPage from './pages/ProjectsPage'
 import ProjectPage from './pages/ProjectPage'
 import ExperiencePage from './pages/ExperiencePage'
 import AboutPage from './pages/AboutPage'
@@ -14,7 +13,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/projects" element={<ProjectsPage />} />
+      {/* The old projects index; two projects don't need one. */}
+      <Route path="/projects" element={<Navigate to="/" replace />} />
       <Route path="/projects/:slug" element={<ProjectPage />} />
       <Route path="/experience" element={<ExperiencePage />} />
       <Route path="/about" element={<AboutPage />} />

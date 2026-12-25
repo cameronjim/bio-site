@@ -1,12 +1,12 @@
-// Project data shared by the home page cards and the /projects/:slug pages.
-// Adding a project = adding an entry here. `art` picks the hand-drawn doodle
-// (see components/ProjectArt). Demo videos go in S3 behind CloudFront; set
-// `video` (and optionally `poster`) to their URLs once uploaded.
+// Project data shared by the home page and the /projects/:slug pages. `art` picks the
+// hand-drawn doodle (see components/ProjectArt). Demo videos go in S3 behind CloudFront;
+// set `video` (and optionally `poster`) to their URLs once uploaded.
+// The car and the emulator are the public projects. `unlisted` ones aren't linked from
+// anywhere on the site, but their pages stay up because the résumé names them.
 
 import carOverviewSchematic from '../assets/projects/car-overview-schematic.webp'
 import carSafetySchematic from '../assets/projects/car-safety-schematic.png'
 import hawkeyePortrait from '../assets/projects/hawkeye-portrait.jpg'
-import marioTitle from '../assets/projects/mario-title.png'
 import nbaIqStats from '../assets/projects/nba-iq-stats.jpg'
 import thisSiteHome from '../assets/projects/this-site-home.jpg'
 
@@ -22,16 +22,36 @@ export interface Screenshot {
   caption: string
 }
 
+// A diagram or photo under a section. Leave `src` out while the real one is on its way and
+// the page shows a labelled placeholder instead.
+export interface SectionFigure {
+  src?: string
+  caption: string
+}
+
+// One headed part of a project page: short text, then an optional full-width figure.
+export interface ProjectSection {
+  title: string
+  body: string[]
+  figure?: SectionFigure
+}
+
+export interface ProjectStat {
+  value: string
+  label: string
+}
+
 export interface Project {
   slug: string
   title: string
   // Handwritten margin note shown above the title.
   note: string
-  // One or two sentences for the home page card.
+  // One or two sentences: what it is. Used on the home page and under the page title.
   summary: string
-  // Paragraphs for the project page.
-  writeup: string[]
-  tags: string[]
+  // The project page is either headed `sections` or, for unlisted projects, plain paragraphs.
+  sections?: ProjectSection[]
+  writeup?: string[]
+  stats?: ProjectStat[]
   stack: string[]
   art: ProjectArt
   repo?: string
@@ -39,16 +59,12 @@ export interface Project {
   liveLabel?: string
   video?: string
   poster?: string
+  // Short silent clip for the home page, looped with a pause button.
+  loop?: string
   screenshots?: Screenshot[]
-  // Wiring diagrams, shown full width below the write-up so the labels stay readable.
-  schematics?: Screenshot[]
-  // A screenshot for the project card, shown instead of the doodle. Any shape works:
-  // ProjectThumbnail fills the panel with widescreen shots and frames the rest whole.
+  // A still for the top of the project page when there is no video.
   thumbnail?: string
-  // Shown wide at the top of the projects grid.
-  featured?: boolean
-  // Write-up and demo still to come.
-  draft?: boolean
+  unlisted?: boolean
 }
 
 // The emulator lives at /play (the build is in public/play/, see scripts/update-emulator.sh).
@@ -60,40 +76,115 @@ export interface PlayGame {
 }
 
 export const PLAY_GAMES: PlayGame[] = [
-  { rom: 'mario.gbc', title: 'Super Mario Bros' },
-  { rom: 'tetris.gb', title: 'Tetris' },
-  { rom: 'flappy.gb', title: 'Flappy Bird' },
   { rom: 'crossy.gb', title: 'Crossy Road' },
+  { rom: 'flappy.gb', title: 'Flappy Bird' },
+  { rom: 'tetris.gb', title: 'Tetris' },
+  { rom: 'mario.gbc', title: 'Super Mario Bros' },
 ]
 
 export const PROJECTS: Project[] = [
   {
     slug: 'race-car',
     title: 'Autonomous racing car',
-    note: 'my favourite project',
+    note: 'designed and wired by me',
     summary:
-      "This is the project I'm most proud of. It's a 1/10 scale autonomous racing car I designed, built, soldered, and wired from scratch. It runs ROS2 on an NVIDIA Jetson Orin Nano with LiDAR and a camera. I have developed both reactive and learned control systems, and I'm finalizing a complex machine learning system.",
-    writeup: [
-      "I started with a Traxxas Slash 4x4 and took out nearly everything. I upgraded the stock motor to a sensored brushless motor with a VESC controller for more programmability. I also upgraded to a 3S LiPo battery, and added an NVIDIA Jetson Orin Nano, an RPLIDAR C1 LiDAR, and both a global-shutter camera and a Raspberry Pi V2 camera module for computer vision.",
-      'Perhaps the most important part is the safety system: I designed a hardware kill switch that can cut the motor at any time, regardless of the Jetson. This system includes a Raspberry Pi Pico, level shifters, and a multiplexer which were all soldered together via a perfboard. I also designed a power system: the Jetson, the motor, and the safety system each get their own power rail.',
-      'The software runs on ROS 2, split into 15 packages. I started with the classic control algorithms: gap following, wall following, and pure pursuit, all in C++, plus a safety node that brakes based on time to collision. Gap following gave the car its first working laps on the floor.',
-      "The best part is the system I'm finalizing now: a plug-and-play machine learning stack. It starts from a baseline geometric perception algorithm that turns each LiDAR scan into a local map of the track, then adds 3 learned components: learned perception, learned dynamics correction, and lap-by-lap optimization. Every part can be swapped against its classical version, so I can measure exactly what the learning adds. So far the learned perception model cut centreline error from 0.136 m to 0.051 m on held-out runs, and the learned dynamics correction reduced yaw error to 0.40x of the physics model alone.",
-      'The camera can count laps on the car. I also incorporated image detection for practical tasks, such as delivering medicine to seniors and detecting crime with a "spider-bot" patrol mode.',
-      'Before my version of this car, I had some experience in the classroom. During a course on autonomous vehicles, I trained SAC and PPO agents from scratch in the F1TENTH simulator. After the course, I took it a step further and ran the residual SAC policy on top of pure pursuit. It ended up lapping the Spielberg track in 33.40 s, compared to 37.99 s for pure pursuit on its own.',
+      'A 1/10-scale race car that drives itself. It finds its way around the track with LiDAR and speeds up as it learns the lap.',
+    stats: [
+      { value: '20 laps', label: 'in a row, driving itself, on the real car' },
+      { value: '14 → 5 cm', label: 'centreline error after training, on held-out runs' },
+      { value: '15', label: 'ROS 2 packages in C++ and Python' },
     ],
-    tags: ['ROS 2', 'C++', 'Python', 'PyTorch', 'Jetson', 'LiDAR'],
+    sections: [
+      {
+        title: 'How it fits together',
+        body: [
+          'A Jetson Orin Nano reads the LiDAR and cameras and decides how to steer and how fast to go. Every command then passes through a separate safety board before it reaches the motor or the steering.',
+        ],
+        figure: { src: carOverviewSchematic, caption: 'Power in red, signals in blue' },
+      },
+      {
+        title: 'The kill switch',
+        body: [
+          'I can stop the car by radio even if the Jetson has crashed. A Raspberry Pi Pico sits between the Jetson and the motor, and only passes commands through while my radio says go and the Jetson is still sending a heartbeat.',
+          'I tested it with the wheels off the ground: once by hitting the radio kill with the motor spinning, and once by stopping the heartbeat mid-turn. The board cut the Jetson off both times.',
+        ],
+        figure: { src: carSafetySchematic, caption: 'The safety board, soldered on perfboard' },
+      },
+      {
+        title: 'Power and electronics',
+        body: [
+          'One 3S battery feeds three separate supplies: the motor runs straight from the pack, the Jetson gets a steady 12 V, and the safety board has its own 5 V. A dip on one is less likely to take down the others.',
+        ],
+        figure: { caption: 'Full electrical schematic (KiCad)' },
+      },
+      {
+        title: 'The driving software',
+        body: [
+          'I started with classic methods in C++: gap following, wall following and pure pursuit, plus a safety node that brakes when a crash is close. Gap following drove the first working laps.',
+          'Now I am adding learning on top, one swappable part at a time, so I can measure what each one is worth. A trained network finds the track from LiDAR scans, and a lap-by-lap step raises the speed after clean laps. A learned model of how the car moves is still in testing.',
+        ],
+      },
+      {
+        title: 'What went wrong',
+        body: [
+          'On the first power-up, nothing moved. The safety board said the heartbeat had never arrived, but Linux insisted the pin was switching. A multimeter read 0 V: the Jetson boots with that pin’s output turned off, and software cannot see it. I fixed it in the device tree, and now I check pins with a meter first.',
+          'Later, the motor ran away at what should have been neutral. In the controller mode I had picked, the neutral signal means half throttle. I changed the mode and lined up its centre with the pulse the car actually sends.',
+        ],
+      },
+      {
+        title: 'What I made and what I bought',
+        body: [
+          'I made the safety board and its firmware, the wiring and power layout, and the ROS 2 packages. I bought the Traxxas Slash 4x4 chassis, motor, VESC motor controller, Jetson, LiDAR and cameras.',
+        ],
+      },
+    ],
     stack: [
       'ROS 2 Humble, C++, Python',
       'PyTorch, YOLOv8, MPPI planner',
-      'Jetson Orin Nano, VESC, RPLIDAR C1, RP2040 safety mux',
+      'Jetson Orin Nano, VESC, RPLIDAR C1, Raspberry Pi Pico',
     ],
     art: 'car',
     repo: 'https://github.com/cameronjim/fast-car',
-    schematics: [
-      { src: carOverviewSchematic, caption: 'High level overview' },
-      { src: carSafetySchematic, caption: 'Safety system wiring (perfboard)' },
+  },
+  {
+    slug: 'gameboy-emulator',
+    title: 'Game Boy Color emulator',
+    note: 'written from scratch in C++',
+    summary:
+      'It recreates the Game Boy Color in software, and runs on Windows, Mac, Linux and in your browser. I also wrote four games for it in C.',
+    sections: [
+      {
+        title: 'The emulator',
+        body: [
+          'I wrote the CPU, memory, graphics, timers and audio in C++, with support for MBC1, MBC3 and MBC5 cartridges. The browser version is the same code, built with Emscripten on every push.',
+        ],
+      },
+      {
+        title: 'How I know it works',
+        body: [
+          'It is checked against 27 test ROMs from the blargg, Mooneye and acid2 suites. For the acid2 graphics tests, the picture has to match the reference image pixel for pixel.',
+        ],
+      },
+      {
+        title: 'The games',
+        body: [
+          'To have something to play, I wrote my own versions of Crossy Road, Flappy Bird, Tetris and Super Mario Bros in C with gbdk-2020. Mario took the longest: four levels, powerups and a boss fight.',
+        ],
+      },
     ],
-    featured: true,
+    stack: ['C++, CMake, SDL2', 'C and gbdk-2020 for the games', 'Emscripten for the browser build'],
+    art: 'gameboy',
+    video: '/media/gbemu-demo.mp4',
+    poster: '/media/gbemu-demo-poster.jpg',
+    repo: 'https://github.com/cameronjim/gbemu',
+    live: PLAY_URL,
+    liveLabel: 'play it in your browser',
+    screenshots: [
+      { src: '/projects/gbemu/crossy-road.png', caption: 'Crossy Road' },
+      { src: '/projects/gbemu/flappy-bird.png', caption: 'Flappy Bird' },
+      { src: '/projects/gbemu/tetris.png', caption: 'Tetris' },
+      { src: '/projects/gbemu/mario.png', caption: 'Super Mario Bros' },
+    ],
   },
   {
     slug: 'hawkeye',
@@ -109,44 +200,17 @@ export const PROJECTS: Project[] = [
       "Currently it's still a prototype: one district and one chapter, with stand-in characters and mostly flat colours. That is on purpose, since I'm focusing on traversal and combat feeling right before anything else. I work with Claude Code as a pair on this project. I set the design and the story, play every build, and decide what changes, and about 500 automated tests run on every change.",
       'This is a fan project. It is not affiliated with Marvel, Disney, or Insomniac Games, and nothing here is for sale.',
     ],
-    tags: ['Unreal Engine 5', 'C++', 'Python'],
     stack: [
       'Unreal Engine 5, C++',
       'Python city generator using OpenStreetMap data',
       'About 500 automated tests, run in CI',
     ],
     art: 'eye',
+    unlisted: true,
     repo: 'https://github.com/cameronjim/hawkeye',
     thumbnail: hawkeyePortrait,
     video: '/media/hawkeye-demo.mp4',
     poster: '/media/hawkeye-demo-poster.jpg',
-  },
-  {
-    slug: 'gameboy-emulator',
-    title: 'Game Boy Color emulator',
-    note: 'plus four games I wrote for it',
-    summary:
-      'A Game Boy Color emulator I wrote from scratch in C++, plus my own versions of Super Mario Bros, Tetris, Flappy Bird, and Crossy Road written in C. It runs on Windows, Mac, Linux, and in your browser.',
-    writeup: [
-      'I wrote a Game Boy Color emulator from scratch in C++, including the CPU, memory, graphics, timers, audio, and support for MBC1, MBC3, and MBC5 cartridges. It runs on Windows, Mac, and Linux, and it plays both original Game Boy and Game Boy Color games. I check it against test ROMs from the Mooneye and blargg test suites.',
-      'To have something to play on it, I also reverse engineered four games and rewrote them from scratch in C with gbdk-2020: Super Mario Bros, Tetris, Flappy Bird, and Crossy Road. Super Mario Bros took the longest, and it is a rebuild of World 1 with 4 levels, powerups, and a boss fight.',
-      "The same emulator runs in the browser too. Every push to main builds it with Emscripten and publishes it, which is what you can play right here on my site. Saves are kept in your browser, so they survive a reload.",
-    ],
-    tags: ['C++', 'C', 'SDL2', 'gbdk-2020', 'Emscripten'],
-    stack: ['C++, CMake, SDL2', 'C and gbdk-2020 for the games', 'Emscripten for the browser build'],
-    art: 'gameboy',
-    thumbnail: marioTitle,
-    video: '/media/gbemu-demo.mp4',
-    poster: '/media/gbemu-demo-poster.jpg',
-    repo: 'https://github.com/cameronjim/gbemu',
-    live: PLAY_URL,
-    liveLabel: 'play it',
-    screenshots: [
-      { src: '/projects/gbemu/tetris.png', caption: 'Tetris' },
-      { src: '/projects/gbemu/crossy-road.png', caption: 'Crossy Road' },
-      { src: '/projects/gbemu/flappy-bird.png', caption: 'Flappy Bird' },
-      { src: '/projects/gbemu/mario.png', caption: 'Super Mario Bros' },
-    ],
   },
   {
     slug: 'nba-iq',
@@ -158,7 +222,6 @@ export const PROJECTS: Project[] = [
       'I built NBA IQ for my own fantasy NBA leagues. It is a full-stack analytics platform with machine learning at the centre: a scraping pipeline feeds box scores, odds, stats, and injuries into PostgreSQL, and the models run on top of that.',
       "Player production is split into 3 separate predictors, trained on over 170,000 player-games. As a result, its player stat predictions are 16% more accurate than a season-average baseline. There is also an AI assistant that reads your roster and suggests trades and waiver moves.",
     ],
-    tags: ['LightGBM', 'React', 'Postgres', 'AWS'],
     stack: [
       'Python, LightGBM, pandas',
       'React, TypeScript, Vite, Tailwind CSS, daisyUI',
@@ -167,6 +230,7 @@ export const PROJECTS: Project[] = [
       'Vitest, Playwright, pytest',
     ],
     art: 'basketball',
+    unlisted: true,
     thumbnail: nbaIqStats,
     repo: 'https://github.com/cameronjim/nba-iq',
     live: 'https://nbaiq.cameronjim.com',
@@ -182,13 +246,13 @@ export const PROJECTS: Project[] = [
       'Every drawing on this site is hand-tuned SVG, wobbled with a displacement filter and inked in on scroll. It is written in React and TypeScript with Tailwind and daisyUI.',
       'It runs on AWS: S3 and CloudFront for the site, and Lambda, API Gateway and DynamoDB for tailored, tracked links I send with applications. A GitHub Actions workflow deploys on merge to main using OIDC credentials.',
     ],
-    tags: ['React', 'SVG', 'AWS'],
     stack: [
       'React, TypeScript, Vite, Tailwind CSS, daisyUI',
       'AWS Lambda, API Gateway, DynamoDB, CloudFront, S3',
       'GitHub Actions, OIDC',
     ],
     art: 'browser',
+    unlisted: true,
     thumbnail: thisSiteHome,
     repo: 'https://github.com/cameronjim/bio-site',
   },

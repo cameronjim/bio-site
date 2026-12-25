@@ -125,8 +125,7 @@ function Play() {
           </div>
           <div>
             <p className="mb-6 max-w-md text-lg leading-relaxed text-base-content/75">
-              This is my Game Boy emulator running right in your browser. There are 4 games to choose
-              from, written in C. Controls are down below. Enjoy!
+              This is my emulator running in your browser. I wrote the games too, in C.
             </p>
             <ul className="grid grid-cols-2 gap-4">
               {PLAY_GAMES.map((game, i) => {

@@ -3,11 +3,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import SketchFilters from './SketchFilters'
 import SketchBorder from './SketchBorder'
 import ContactSection from '../ContactSection'
-import { PLAY_URL } from '../../config/projects'
 import { useSiteMode, type SiteMode } from '../../hooks/useSiteMode'
 
 const NAV_TABS = [
-  { to: '/projects', label: 'projects' },
+  { to: '/projects/race-car', label: 'car' },
+  { to: '/projects/gameboy-emulator', label: 'emulator' },
   { to: '/experience', label: 'experience' },
   { to: '/about', label: 'about' },
 ]
@@ -23,11 +23,6 @@ function tabClass({ isActive }: { isActive: boolean }) {
   return isActive
     ? 'font-semibold text-primary underline decoration-primary decoration-wavy underline-offset-4'
     : LINK_CLASS
-}
-
-// "play" is always red; it also keeps the pen underline while you're on /play.
-function playClass({ isActive }: { isActive: boolean }) {
-  return `text-primary ${tabClass({ isActive })}`
 }
 
 // daisyUI dropdowns stay open while focus is inside them, so drop focus after
@@ -83,7 +78,7 @@ interface ModeSwitchProps {
   onToggle: () => void
 }
 
-// The stamp in the header that flips between the hand-drawn site and game mode.
+// The stamp in the footer that flips between the hand-drawn site and game mode.
 function ModeSwitch({ mode, onToggle }: ModeSwitchProps) {
   const toGame = mode === 'sketch'
   return (
@@ -177,12 +172,11 @@ function SiteLayout({ title, children }: SiteLayoutProps) {
                 </li>
               ))}
               <li>
-                <NavLink to={PLAY_URL} className={playClass}>
-                  play
-                </NavLink>
+                <a href="/resume.pdf" className={LINK_CLASS}>
+                  résumé
+                </a>
               </li>
             </ul>
-            <ModeSwitch mode={mode} onToggle={toggleMode} />
             <div className="dropdown dropdown-end md:hidden">
               <div
                 tabIndex={0}
@@ -211,9 +205,9 @@ function SiteLayout({ title, children }: SiteLayoutProps) {
                   </li>
                 ))}
                 <li className="relative">
-                  <NavLink to={PLAY_URL} className={playClass} onClick={closeMenu}>
-                    play
-                  </NavLink>
+                  <a href="/resume.pdf" className={LINK_CLASS} onClick={closeMenu}>
+                    résumé
+                  </a>
                 </li>
               </ul>
             </div>
@@ -227,6 +221,7 @@ function SiteLayout({ title, children }: SiteLayoutProps) {
         <PenRule className="mb-6 text-base-content/40" />
         <div className="flex flex-col items-center justify-between gap-3 font-hand text-sm text-base-content/60 sm:flex-row">
           <p>© {new Date().getFullYear()} Cameron Jim</p>
+          <ModeSwitch mode={mode} onToggle={toggleMode} />
           <div className="flex gap-5">
             <a
               href="https://github.com/cameronjim"

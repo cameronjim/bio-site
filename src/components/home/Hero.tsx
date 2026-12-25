@@ -1,48 +1,27 @@
 import headshot from '../../assets/headshot.jpeg'
 import SketchButton from '../sketch/SketchButton'
-import HandArrow from '../sketch/HandArrow'
 import Tape from '../sketch/Tape'
-import GameBoyDoodle from '../doodles/GameBoyDoodle'
 import RaceCarDoodle from '../doodles/RaceCarDoodle'
-import TennisBallDoodle from '../doodles/TennisBallDoodle'
 
 const LINK_CLASS = 'decoration-primary decoration-wavy underline-offset-4 hover:underline'
 
-function HeroCollage() {
+function HeroPhoto() {
   return (
-    <div className="relative mx-auto h-[440px] w-full max-w-md text-base-content sm:h-[480px]">
-      <GameBoyDoodle draw="load" className="absolute top-2 left-0 w-24 -rotate-6 sm:w-28" />
-      <p className="absolute top-[184px] left-0 w-28 -rotate-3 font-scrawl text-xl leading-tight text-primary sm:top-[220px] sm:w-36">
-        I wrote an emulator for this (and four games for it)
-      </p>
-      <HandArrow
-        className="draw-on absolute top-[150px] left-[88px] w-12 text-primary [--draw-delay:0.9s] sm:top-[170px] sm:left-[104px]"
-        d="M20 90 C 30 60, 40 40, 30 12"
-        head="M18 26 L 30 10 L 42 24"
-      />
-      <TennisBallDoodle
-        draw="load"
-        className="absolute -top-1 left-[33%] w-10 rotate-12 [--draw-delay:0.5s]"
-      />
-      <figure className="absolute top-8 right-0 w-40 rotate-3 bg-base-100 p-3 shadow-md sm:right-6 sm:w-56">
+    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 text-base-content">
+      <figure className="relative w-48 rotate-3 bg-base-100 p-3 shadow-md sm:w-60">
         <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
-        <img src={headshot} alt="Cameron Jim" className="aspect-square w-full object-cover" />
-        <figcaption className="mt-2 text-center font-scrawl text-lg sm:text-xl">
-          UBC &apos;28 · tennis captain
+        <img
+          src={headshot}
+          alt="Cameron Jim"
+          width={618}
+          height={640}
+          className="aspect-square w-full object-cover"
+        />
+        <figcaption className="mt-2 text-center font-scrawl text-xl">
+          UBC men&apos;s tennis captain
         </figcaption>
       </figure>
-      <RaceCarDoodle
-        draw="load"
-        className="absolute bottom-6 left-0 w-56 [--draw-delay:0.3s] sm:w-72"
-      />
-      <p className="absolute right-0 bottom-[140px] w-28 rotate-3 font-scrawl text-xl leading-tight text-primary sm:bottom-[84px] sm:w-36">
-        I&apos;m teaching this to drive itself
-      </p>
-      <HandArrow
-        className="draw-on absolute right-[128px] bottom-[124px] hidden w-11 text-primary [--draw-delay:1.2s] sm:block"
-        d="M90 70 C 72 40, 50 30, 14 34"
-        head="M28 20 L 12 34 L 28 48"
-      />
+      <RaceCarDoodle draw="load" className="hidden w-64 [--draw-delay:0.3s] md:block" />
     </div>
   )
 }
@@ -51,7 +30,7 @@ function Hero() {
   return (
     <section
       id="about"
-      className="mx-auto grid max-w-5xl items-center gap-12 px-6 pt-8 pb-24 md:grid-cols-[1.1fr_1fr] md:pt-16"
+      className="mx-auto grid max-w-5xl items-center gap-12 px-6 pt-8 pb-16 md:grid-cols-[1.3fr_1fr] md:pt-16"
     >
       <div>
         <p className="-rotate-2 font-scrawl text-3xl text-primary">hi, I&apos;m</p>
@@ -77,22 +56,19 @@ function Hero() {
             <span className="relative">Jim</span>
           </span>
         </h1>
-        <p className="mt-6 font-hand text-xl text-base-content/80">
-          UBC computer engineering · UBC men&apos;s tennis team captain
+        <p className="mt-6 max-w-xl text-xl leading-relaxed text-base-content/80">
+          I&apos;m a computer engineering student at UBC, graduating May 2028. I built a race car
+          that drives itself.
         </p>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-base-content/75">
-          Hi! My name is Cameron, and I&apos;m a senior studying Computer Engineering at UBC and
-          the proud captain of the UBC Men&apos;s Tennis Team. Right now I&apos;m on co-op as a QA
-          Software Engineer at BCMEA and I&apos;m also the technical cofounder of Ursa Care Ride, a
-          startup that provides a transport platform for foster children. We&apos;re close to
-          launching on the App Store! Outside of work I have recently been expanding on my fully
-          autonomous car and developing a 3D action game in Unreal Engine.
+        <p className="mt-3 max-w-xl text-xl leading-relaxed font-semibold">
+          I&apos;m looking for robotics co-ops and internships for 2027–28.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <SketchButton href="#contact" primary>
-            get in touch
+          <SketchButton href="#car" primary>
+            see the car
           </SketchButton>
           <SketchButton href="/resume.pdf">résumé</SketchButton>
+          <SketchButton href="#contact">contact</SketchButton>
           <div className="flex gap-4 font-scrawl text-2xl">
             <a
               href="https://github.com/cameronjim"
@@ -113,7 +89,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <HeroCollage />
+      <HeroPhoto />
     </section>
   )
 }
