@@ -107,16 +107,25 @@ export const PROJECTS: Project[] = [
   {
     slug: 'race-car',
     title: 'Autonomous racing car',
-    note: 'designed and wired by me',
+    note: 'Designed and constructed by me',
     summary:
-      'A 1/10-scale race car that drives itself. It finds its way around the track with LiDAR and speeds up as it learns the lap.',
+      'This is a fully self-driving 1/10-scale race car that I designed, assembled, and wrote software for. It uses LiDAR scans as well as computer vision inputs for both learned and heuristic algorithms.',
     stats: [
       {
-        value: '27 → 20 s',
-        label: 'lap time, from the first lap (standing start) to after 20 laps of learning',
+        value: 'Hardware',
+        label:
+          'I designed the mounting plates and camera holders, did the wiring, and built a safety board with a radio kill switch.',
       },
-      { value: '20 laps', label: 'in a row, driving itself, on the real car' },
-      { value: '14 → 5 cm', label: 'centreline error after training, on held-out runs' },
+      {
+        value: 'Software',
+        label:
+          'I wrote the driving code in C++ and Python on ROS 2, and trained a neural network to find the track from LiDAR.',
+      },
+      {
+        value: 'Testing',
+        label:
+          'I test in simulation, then with the wheels off the ground, then on the track. It has driven 20 laps in a row by itself.',
+      },
     ],
     sections: [
       {
@@ -193,7 +202,7 @@ export const PROJECTS: Project[] = [
     title: 'Game Boy Color emulator',
     note: 'written from scratch in C++',
     summary:
-      'It recreates the Game Boy Color in software, and runs on Windows, Mac, Linux and in your browser. I also wrote four games for it in C.',
+      'Purely for learning, I created a Game Boy Color emulator in software, written in C++. It runs on Windows, Mac and Linux, and I reverse engineered 4 games, written in C.',
     sections: [
       {
         title: 'The emulator',

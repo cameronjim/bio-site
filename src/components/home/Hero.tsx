@@ -57,11 +57,12 @@ function Hero() {
           </span>
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-base-content/80">
-          I&apos;m a computer engineering student at UBC, graduating May 2028. I built a race car
-          that drives itself.
+          I&apos;m a senior computer engineering student-athlete at UBC, planning on graduating in
+          May 2028. I&apos;ve had 2 previous Co-op experiences in software engineering. I&apos;m the
+          captain of the UBC Men&apos;s Tennis Team, coming off a 2026 Nationals title.
         </p>
         <p className="mt-3 max-w-xl text-xl leading-relaxed font-semibold">
-          I&apos;m looking for robotics co-ops and internships for 2027–28.
+          I&apos;m looking for co-ops and internships for 2027–2028, especially in robotics.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <SketchButton href="#car" primary>

@@ -17,7 +17,7 @@ export const JOBS: Job[] = [
     location: 'Vancouver, BC',
     role: 'Technical Cofounder',
     period: 'now',
-    summary: 'Sole engineer on a transport platform for foster children.',
+    summary: 'Engineering lead on a transportation software platform designed for foster children.',
     stack: ['React', 'React Native', 'AWS'],
     highlights: [
       'Sole engineer on a full-stack transport platform for foster children, with a live web beta and a mobile app in prototype',
@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
     location: 'Vancouver, BC',
     role: 'QA Software Engineer (Co-op)',
     period: 'May – Dec 2026',
-    summary: 'Performance, end-to-end and API test suites.',
+    summary: 'Performance, end-to-end, API, and manual test suites.',
     stack: ['k6', 'Playwright', 'C#', 'JavaScript'],
     highlights: [
       'Built k6 performance testing suites to catch latency and throughput regressions before they reach production',
@@ -42,7 +42,8 @@ export const JOBS: Job[] = [
     location: 'Vancouver, BC',
     role: 'Software Engineer (Co-op)',
     period: 'May – Sept 2025',
-    summary: 'Mapping features in React and TypeScript, plus the front-end CI/CD.',
+    summary:
+      'Developed features for a geographical platform in React. Created and managed a CI/CD pipeline.',
     stack: ['React', 'TypeScript', 'Redux Toolkit'],
     highlights: [
       'Shipped features for an enterprise B2B SaaS application in React and TypeScript, wiring backend APIs to the Google Maps API for geospatial visualizations',

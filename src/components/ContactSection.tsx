@@ -16,7 +16,7 @@ function ContactSection() {
           Let&apos;s talk
         </h2>
         <p className="relative mx-auto mt-5 max-w-lg text-lg leading-relaxed text-base-content/75">
-          I&apos;m looking for co-ops and internships for 2027–28, especially in robotics.
+          I&apos;m looking for co-ops and internships for 2027–2028!
         </p>
         <a
           href={`mailto:${EMAIL}`}
