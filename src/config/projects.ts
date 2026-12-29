@@ -70,7 +70,7 @@ export interface Project {
   liveLabel?: string
   video?: string
   poster?: string
-  // Short silent clip for the home page, looped with a pause button.
+  // Short silent portrait clip for the home page, looped with a pause button.
   loop?: string
   loopPoster?: string
   // Walk-around photos in order, shown as a drag-to-spin view.
@@ -163,8 +163,8 @@ export const PROJECTS: Project[] = [
     art: 'car',
     video: '/media/car-laps.mp4',
     poster: '/media/car-laps.jpg',
-    loop: '/media/car-loop.mp4',
-    loopPoster: '/media/car-loop.jpg',
+    loop: '/media/car-lap.mp4',
+    loopPoster: '/media/car-lap.jpg',
     spin: CAR_SPIN,
     repo: 'https://github.com/cameronjim/fast-car',
   },

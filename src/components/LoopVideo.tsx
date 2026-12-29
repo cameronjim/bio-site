@@ -10,7 +10,7 @@ function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
-// A silent looping clip that plays while it's on screen. Moving content that starts by
+// A silent looping portrait (phone) clip that plays while it's on screen. Moving content that starts by
 // itself needs a way to stop it (WCAG 2.2.2), so there is always a pause button, and it
 // stays paused for visitors who ask for reduced motion.
 function LoopVideo({ src, poster, label }: LoopVideoProps) {
@@ -37,7 +37,7 @@ function LoopVideo({ src, poster, label }: LoopVideoProps) {
     <div className="relative">
       <video
         ref={videoRef}
-        className="block aspect-video w-full bg-neutral object-cover"
+        className="block aspect-9/16 w-full bg-neutral object-cover"
         src={src}
         poster={poster}
         aria-label={label}
