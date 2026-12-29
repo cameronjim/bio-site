@@ -5,6 +5,7 @@ import {
   findProject,
   type Project,
   type ProjectSection,
+  type Screenshot,
   type SectionFigure,
 } from '../config/projects'
 import SiteLayout from '../components/sketch/SiteLayout'
@@ -87,6 +88,31 @@ function Figure({ figure, art }: FigureProps) {
   )
 }
 
+interface GalleryProps {
+  shots: Screenshot[]
+}
+
+function Gallery({ shots }: GalleryProps) {
+  return (
+    <div className="mt-8 flex flex-wrap justify-center gap-6">
+      {shots.map((shot) => (
+        <figure
+          key={shot.src}
+          className="flex w-[calc(50%-0.75rem)] flex-col bg-base-100 p-4 shadow-sm sm:w-[calc(33.333%-1rem)]"
+        >
+          <img
+            src={shot.src}
+            alt={shot.caption}
+            loading="lazy"
+            className="aspect-4/3 w-full object-contain"
+          />
+          <figcaption className="mt-3 text-center font-scrawl text-xl">{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 interface SectionProps {
   section: ProjectSection
   art: Project['art']
@@ -101,6 +127,7 @@ function Section({ section, art }: SectionProps) {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+      {section.gallery && <Gallery shots={section.gallery} />}
       {section.figure && <Figure figure={section.figure} art={art} />}
     </section>
   )

@@ -4,6 +4,11 @@
 // The car and the emulator are the public projects. `unlisted` ones aren't linked from
 // anywhere on the site, but their pages stay up because the résumé names them.
 
+import carBackPlate from '../assets/projects/car-parts/back-base-plate.webp'
+import carCsiHolder from '../assets/projects/car-parts/csi-camera-holder.webp'
+import carMainPlate from '../assets/projects/car-parts/main-base-plate.webp'
+import carStud from '../assets/projects/car-parts/stud.webp'
+import carUsbHolder from '../assets/projects/car-parts/usb-camera-holder.webp'
 import carOverviewSchematic from '../assets/projects/car-overview-schematic.webp'
 import carSafetySchematic from '../assets/projects/car-safety-schematic.png'
 import hawkeyePortrait from '../assets/projects/hawkeye-portrait.jpg'
@@ -45,6 +50,8 @@ export interface ProjectSection {
   title: string
   body: string[]
   figure?: SectionFigure
+  // Small captioned pictures in a grid, such as CAD parts.
+  gallery?: Screenshot[]
 }
 
 export interface ProjectStat {
@@ -135,6 +142,19 @@ export const PROJECTS: Project[] = [
         figure: { caption: 'Full electrical schematic (KiCad)' },
       },
       {
+        title: 'The parts I designed',
+        body: [
+          'I used Onshape to design the platform that carries the electronics. Two plates lock together with dovetail joints, studs fit into the square holes, and each camera gets its own hinged holder.',
+        ],
+        gallery: [
+          { src: carMainPlate, caption: 'Main base plate' },
+          { src: carBackPlate, caption: 'Back base plate' },
+          { src: carStud, caption: 'Stud' },
+          { src: carCsiHolder, caption: 'CSI camera holder' },
+          { src: carUsbHolder, caption: 'USB camera holder' },
+        ],
+      },
+      {
         title: 'The driving software',
         body: [
           'I started with classic methods in C++: gap following, wall following and pure pursuit, plus a safety node that brakes when a crash is close. Gap following drove the first working laps.',
@@ -151,7 +171,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'What I made and what I bought',
         body: [
-          'I made the safety board and its firmware, the wiring and power layout, and the ROS 2 packages. I bought the Traxxas Slash 4x4 chassis, motor, VESC motor controller, Jetson, LiDAR and cameras.',
+          'I made the safety board and its firmware, the wiring and power layout, the platform and camera holders, and the ROS 2 packages. I bought the Traxxas Slash 4x4 chassis, motor, VESC motor controller, Jetson, LiDAR and cameras.',
         ],
       },
     ],
