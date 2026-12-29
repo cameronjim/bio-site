@@ -14,6 +14,7 @@ import Tape from '../components/sketch/Tape'
 import PlaceholderFrame from '../components/PlaceholderFrame'
 import ProjectArt from '../components/ProjectArt'
 import ProjectStats from '../components/ProjectStats'
+import SpinViewer from '../components/SpinViewer'
 
 const LINK_CLASS = 'decoration-wavy underline-offset-4 hover:underline'
 
@@ -146,6 +147,7 @@ function ProjectPage() {
     )
   }
 
+  const spinLabel = `Photos of the ${project.title.toLowerCase()} from around it`
   const next = PROJECTS.find((p) => !p.unlisted && p !== project)
 
   return (
@@ -181,12 +183,21 @@ function ProjectPage() {
               <SketchBorder />
               <img src={project.thumbnail} alt={`${project.title} screenshot`} className="w-full" />
             </div>
+          ) : project.spin ? (
+            <SpinViewer frames={project.spin} label={spinLabel} />
           ) : (
             <PlaceholderFrame art={project.art} label="demo video, coming soon" />
           )}
         </div>
 
         {project.sections && <ProjectLinks project={project} />}
+
+        {/* once there is a video up top, the spin view moves down here */}
+        {project.video && project.spin && (
+          <div className="mt-12">
+            <SpinViewer frames={project.spin} label={spinLabel} />
+          </div>
+        )}
 
         {project.stats && (
           <div className="mt-12">

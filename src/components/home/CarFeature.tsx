@@ -1,6 +1,7 @@
 import { findProject } from '../../config/projects'
 import LoopVideo from '../LoopVideo'
 import PlaceholderFrame from '../PlaceholderFrame'
+import SpinViewer from '../SpinViewer'
 import ProjectStats from '../ProjectStats'
 import SectionHeading from '../sketch/SectionHeading'
 import SketchBorder from '../sketch/SketchBorder'
@@ -21,8 +22,10 @@ function CarFeature() {
           <Tape className="-top-3 -left-3 -rotate-12" />
           <Tape className="-top-3 -right-3 rotate-12" />
           <SketchBorder />
-          <LoopVideo src={CAR.loop} poster={CAR.poster} label="The car driving itself" />
+          <LoopVideo src={CAR.loop} poster={CAR.loopPoster} label="The car driving itself" />
         </div>
+      ) : CAR.spin ? (
+        <SpinViewer frames={CAR.spin} label="Photos of the car from around it" />
       ) : (
         <PlaceholderFrame art={CAR.art} label="video of the car driving, coming soon" />
       )}

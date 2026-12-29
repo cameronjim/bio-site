@@ -10,6 +10,17 @@ import hawkeyePortrait from '../assets/projects/hawkeye-portrait.jpg'
 import nbaIqStats from '../assets/projects/nba-iq-stats.jpg'
 import thisSiteHome from '../assets/projects/this-site-home.jpg'
 
+// Walk-around photos of the car, named in order (00.webp, 01.webp, …).
+const CAR_SPIN = Object.entries(
+  import.meta.glob<string>('../assets/projects/car-spin/*.webp', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+  }),
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, url]) => url)
+
 export type ProjectArt =
   | 'car'
   | 'eye'
@@ -61,6 +72,9 @@ export interface Project {
   poster?: string
   // Short silent clip for the home page, looped with a pause button.
   loop?: string
+  loopPoster?: string
+  // Walk-around photos in order, shown as a drag-to-spin view.
+  spin?: string[]
   screenshots?: Screenshot[]
   // A still for the top of the project page when there is no video.
   thumbnail?: string
@@ -90,9 +104,12 @@ export const PROJECTS: Project[] = [
     summary:
       'A 1/10-scale race car that drives itself. It finds its way around the track with LiDAR and speeds up as it learns the lap.',
     stats: [
+      {
+        value: '27 → 20 s',
+        label: 'lap time, from the first lap (standing start) to after 20 laps of learning',
+      },
       { value: '20 laps', label: 'in a row, driving itself, on the real car' },
       { value: '14 → 5 cm', label: 'centreline error after training, on held-out runs' },
-      { value: '15', label: 'ROS 2 packages in C++ and Python' },
     ],
     sections: [
       {
@@ -144,6 +161,11 @@ export const PROJECTS: Project[] = [
       'Jetson Orin Nano, VESC, RPLIDAR C1, Raspberry Pi Pico',
     ],
     art: 'car',
+    video: '/media/car-laps.mp4',
+    poster: '/media/car-laps.jpg',
+    loop: '/media/car-loop.mp4',
+    loopPoster: '/media/car-loop.jpg',
+    spin: CAR_SPIN,
     repo: 'https://github.com/cameronjim/fast-car',
   },
   {
