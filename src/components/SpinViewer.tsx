@@ -14,9 +14,12 @@ const FULL_DRAG = 0.9
 function SpinViewer({ frames, label }: SpinViewerProps) {
   const [index, setIndex] = useState(0)
   const [loadAll, setLoadAll] = useState(false)
+  const [loaded, setLoaded] = useState<number[]>([0])
   const boxRef = useRef<HTMLDivElement | null>(null)
   const dragRef = useRef<{ x: number; index: number } | null>(null)
   const last = frames.length - 1
+  // on a slow connection, show the closest photo that has arrived instead of a gap
+  const shown = loaded.reduce((a, b) => (Math.abs(b - index) < Math.abs(a - index) ? b : a))
 
   useEffect(() => {
     const box = boxRef.current
@@ -68,7 +71,8 @@ function SpinViewer({ frames, label }: SpinViewerProps) {
               src={src}
               alt=""
               draggable={false}
-              className={`absolute inset-0 h-full w-full ${i === index ? '' : 'opacity-0'}`}
+              onLoad={() => setLoaded((current) => [...current, i])}
+              className={`absolute inset-0 h-full w-full ${i === shown ? '' : 'opacity-0'}`}
             />
           ) : null,
         )}
