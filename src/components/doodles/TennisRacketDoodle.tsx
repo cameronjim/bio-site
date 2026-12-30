@@ -1,6 +1,6 @@
 import Doodle, { type DoodleProps } from '../sketch/Doodle'
 
-function TennisDoodle(props: DoodleProps) {
+function TennisRacketDoodle(props: DoodleProps) {
   return (
     <Doodle viewBox="0 0 110 172" {...props}>
       <g transform="rotate(18 55 90)">
@@ -19,11 +19,8 @@ function TennisDoodle(props: DoodleProps) {
           strokeWidth="1.8"
         />
       </g>
-      <circle pathLength="1" cx="84" cy="142" r="15" />
-      <path pathLength="1" d="M74 131 Q84 141 75 154" strokeWidth="1.8" />
-      <path pathLength="1" d="M94 131 Q84 143 93 154" strokeWidth="1.8" />
     </Doodle>
   )
 }
 
-export default TennisDoodle
+export default TennisRacketDoodle

@@ -3,33 +3,41 @@ import SketchButton from '../sketch/SketchButton'
 import Tape from '../sketch/Tape'
 import RaceCarDoodle from '../doodles/RaceCarDoodle'
 import RubiksCubeDoodle from '../doodles/RubiksCubeDoodle'
-import TennisDoodle from '../doodles/TennisDoodle'
+import TennisBallDoodle from '../doodles/TennisBallDoodle'
+import TennisRacketDoodle from '../doodles/TennisRacketDoodle'
 
 const LINK_CLASS = 'decoration-primary decoration-wavy underline-offset-4 hover:underline'
 
 function HeroPhoto() {
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 text-base-content">
-      <div className="flex items-center gap-5 lg:gap-7">
-        <figure className="relative w-48 shrink-0 rotate-3 bg-base-100 p-3 shadow-md lg:w-60">
-          <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
-          <img
-            src={headshot}
-            alt="Cameron Jim"
-            width={618}
-            height={640}
-            className="aspect-square w-full object-cover"
-          />
-          <figcaption className="mt-2 text-center font-scrawl text-xl">
-            UBC men&apos;s tennis captain
-          </figcaption>
-        </figure>
-        <div className="flex w-20 flex-col items-center gap-6 lg:w-28">
-          <TennisDoodle draw="load" className="w-full [--draw-delay:0.2s]" />
-          <RubiksCubeDoodle draw="load" className="w-4/5 rotate-6 [--draw-delay:0.5s]" />
-        </div>
-      </div>
-      <RaceCarDoodle draw="load" className="hidden w-64 [--draw-delay:0.3s] md:block" />
+    <div className="relative mx-auto flex w-full max-w-sm flex-col items-start gap-10 text-base-content xl:-mr-28 xl:ml-0 xl:w-auto xl:max-w-none">
+      <figure className="relative w-48 shrink-0 rotate-3 bg-base-100 p-3 shadow-md lg:w-60">
+        <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
+        <img
+          src={headshot}
+          alt="Cameron Jim"
+          width={618}
+          height={640}
+          className="aspect-square w-full object-cover"
+        />
+        <figcaption className="mt-2 text-center font-scrawl text-xl">
+          UBC men&apos;s tennis captain
+        </figcaption>
+      </figure>
+      <RaceCarDoodle draw="load" className="ml-2 hidden w-64 [--draw-delay:0.3s] md:block" />
+      {/* scattered by hand: uneven gaps and tilts, like doodles in a margin */}
+      <TennisRacketDoodle
+        draw="load"
+        className="absolute -top-2 right-0 w-20 rotate-12 [--draw-delay:0.2s] md:w-16 lg:w-24 xl:right-4 xl:w-32"
+      />
+      <TennisBallDoodle
+        draw="load"
+        className="absolute top-36 right-20 w-7 -rotate-12 [--draw-delay:0.5s] md:right-12 lg:top-44 lg:right-24 lg:w-8 xl:top-60 xl:right-44 xl:w-10"
+      />
+      <RubiksCubeDoodle
+        draw="load"
+        className="absolute top-52 right-1 w-16 -rotate-6 [--draw-delay:0.7s] lg:top-64 lg:w-20 xl:top-80 xl:right-0 xl:w-24"
+      />
     </div>
   )
 }
