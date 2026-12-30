@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
     title: 'Autonomous racing car',
     note: 'Designed and constructed by me',
     summary:
-      'This is a fully self-driving 1/10-scale race car that I designed, assembled, and wrote software for. It drives using LiDAR, a camera and machine learning, and gets faster with practice.',
+      'This is a fully self-driving 1/10-scale race car that I designed, assembled, and wrote software for. It drives via a Jetson, and it utilizes a LiDAR sensor and cameras.',
     stats: [
       {
         value: 'Hardware',
