@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
     title: 'Autonomous racing car',
     note: 'Designed and constructed by me',
     summary:
-      'This is a fully self-driving 1/10-scale race car that I designed, assembled, and wrote software for. It uses LiDAR scans as well as computer vision inputs for both learned and heuristic algorithms.',
+      'This is a fully self-driving 1/10-scale race car that I designed, assembled, and wrote software for. It drives using LiDAR, a camera and machine learning, and gets faster with practice.',
     stats: [
       {
         value: 'Hardware',
@@ -148,31 +148,32 @@ export const PROJECTS: Project[] = [
     ],
     sections: [
       {
-        title: 'How it fits together',
+        title: 'How it drives',
         body: [
-          'A Jetson Orin Nano reads the LiDAR and cameras and decides how to steer and how fast to go. Every command then passes through a separate safety board before it reaches the motor or the steering.',
+          'The car does not follow a saved map. Ten times a second, a LiDAR scan goes into the first neural network, which works out where the middle of the track is and how wide it is for the next 3 metres.',
+          'A planner then tries about 500 combinations of steering and speed. For each one, it uses physics and the second neural network to predict where the car would be over the next 1.5 seconds. It throws out the ones that crash, scores the rest on progress and safety, and blends the best into one command. It repeats this 50 times a second, so the plan is always fresh.',
+          'A camera spots the start line to count laps. After each clean lap, the lap optimizer lets the car go a little faster. In one 20-lap run, the first lap took 26.7 seconds and the best took 20.7.',
+        ],
+      },
+      {
+        title: 'How it is wired',
+        body: [
+          'One battery feeds three supplies. The motor runs straight from the pack, the Jetson gets a steady 12 V, and the safety board and steering get their own 5 V. That way, a dip on one is less likely to take down the others.',
         ],
         figure: { src: carOverviewSchematic, caption: 'Power in red, signals in blue' },
       },
       {
         title: 'The kill switch',
         body: [
-          'I can stop the car by radio even if the Jetson has crashed. A Raspberry Pi Pico sits between the Jetson and the motor, and only passes commands through while my radio says go and the Jetson is still sending a heartbeat.',
-          'I tested it with the wheels off the ground: once by hitting the radio kill with the motor spinning, and once by stopping the heartbeat mid-turn. The board cut the Jetson off both times.',
+          'The Jetson never talks to the motor or steering directly. Its commands go through the Pico, which only passes them on while my radio says go and the Jetson keeps sending a heartbeat signal.',
+          'I tested both with the wheels off the ground: I hit the radio kill with the motor spinning, then stopped the heartbeat mid-turn. The board cut the Jetson off both times.',
         ],
-        figure: { src: carSafetySchematic, caption: 'The safety board, soldered on perfboard' },
-      },
-      {
-        title: 'Power and electronics',
-        body: [
-          'One 3S battery feeds three separate supplies: the motor runs straight from the pack, the Jetson gets a steady 12 V, and the safety board has its own 5 V. A dip on one is less likely to take down the others.',
-        ],
-        figure: { caption: 'Full electrical schematic (KiCad)' },
+        figure: { src: carSafetySchematic, caption: 'Wiring of the safety board' },
       },
       {
         title: 'The parts I designed',
         body: [
-          'I used Onshape to design the platform that carries the electronics. Two plates lock together with dovetail joints, studs fit into the square holes, and each camera gets its own hinged holder.',
+          'I designed the platform that carries the electronics in Onshape. Two plates lock together with dovetail joints, studs fit into the square holes, and each camera has its own hinged holder.',
         ],
         gallery: [
           { src: carMainPlate, caption: 'Main base plate' },
@@ -183,30 +184,24 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        title: 'The driving software',
-        body: [
-          'I started with classic methods in C++: gap following, wall following and pure pursuit, plus a safety node that brakes when a crash is close. Gap following drove the first working laps.',
-          'Now I am adding learning on top, one swappable part at a time, so I can measure what each one is worth. A trained network finds the track from LiDAR scans, and a lap-by-lap step raises the speed after clean laps. A learned model of how the car moves is still in testing.',
-        ],
-      },
-      {
         title: 'What went wrong',
         body: [
-          'On the first power-up, nothing moved. The safety board said the heartbeat had never arrived, but Linux insisted the pin was switching. A multimeter read 0 V: the Jetson boots with that pin’s output turned off, and software cannot see it. I fixed it in the device tree, and now I check pins with a meter first.',
-          'Later, the motor ran away at what should have been neutral. In the controller mode I had picked, the neutral signal means half throttle. I changed the mode and lined up its centre with the pulse the car actually sends.',
+          'On the first power-up, nothing moved. The safety board said no heartbeat had arrived, but Linux said the pin was switching. A multimeter read 0 V. The Jetson boots with that pin’s output turned off, and Linux does not report it. I fixed it in the device tree.',
+          'Later, the motor ran away when it should have been stopped. In the motor controller mode I had picked, the "stop" signal means half throttle. I switched modes and matched its centre to the signal the car actually sends.',
         ],
       },
       {
         title: 'What I made and what I bought',
         body: [
-          'I made the safety board and its firmware, the wiring and power layout, the platform and camera holders, and the ROS 2 packages. I bought the Traxxas Slash 4x4 chassis, motor, VESC motor controller, Jetson, LiDAR and cameras.',
+          'I made the safety board and its firmware, the wiring, the platform and camera holders, and the driving software. I bought the Traxxas Slash 4x4 chassis, motor, motor controller, Jetson, LiDAR and cameras.',
         ],
       },
     ],
     stack: [
-      'ROS 2 Humble, C++, Python',
-      'PyTorch, YOLOv8, MPPI planner',
-      'Jetson Orin Nano, VESC, RPLIDAR C1, Raspberry Pi Pico',
+      'ROS 2 Humble, C++, Python, PyTorch',
+      'Jetson Orin Nano, Raspberry Pi Pico',
+      'RPLIDAR C1, CSI and USB cameras, VESC',
+      'Onshape',
     ],
     art: 'car',
     video: '/media/car-laps.mp4',
