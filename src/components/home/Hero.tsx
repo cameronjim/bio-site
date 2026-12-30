@@ -3,15 +3,14 @@ import SketchButton from '../sketch/SketchButton'
 import Tape from '../sketch/Tape'
 import RaceCarDoodle from '../doodles/RaceCarDoodle'
 import RubiksCubeDoodle from '../doodles/RubiksCubeDoodle'
-import TennisBallDoodle from '../doodles/TennisBallDoodle'
-import TennisRacketDoodle from '../doodles/TennisRacketDoodle'
+import TennisDoodle from '../doodles/TennisDoodle'
 
 const LINK_CLASS = 'decoration-primary decoration-wavy underline-offset-4 hover:underline'
 
 function HeroPhoto() {
   return (
-    <div className="relative mx-auto flex w-full max-w-sm flex-col items-start gap-10 text-base-content xl:-mr-28 xl:ml-0 xl:w-auto xl:max-w-none">
-      <figure className="relative w-48 shrink-0 rotate-3 bg-base-100 p-3 shadow-md lg:w-60">
+    <div className="relative mx-auto flex w-full max-w-sm flex-col items-start gap-10 text-base-content lg:max-w-none xl:-mr-28 xl:ml-0 xl:w-auto">
+      <figure className="relative w-48 shrink-0 rotate-3 bg-base-100 p-3 shadow-md md:ml-4 md:w-44 lg:ml-8 lg:w-52 xl:ml-16 xl:w-60">
         <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
         <img
           src={headshot}
@@ -24,19 +23,14 @@ function HeroPhoto() {
           UBC men&apos;s tennis captain
         </figcaption>
       </figure>
-      <RaceCarDoodle draw="load" className="ml-2 hidden w-64 [--draw-delay:0.3s] md:block" />
-      {/* scattered by hand: uneven gaps and tilts, like doodles in a margin */}
-      <TennisRacketDoodle
+      <RaceCarDoodle draw="load" className="ml-2 hidden w-64 [--draw-delay:0.3s] md:block lg:ml-8 xl:ml-16" />
+      <TennisDoodle
         draw="load"
-        className="absolute -top-2 right-0 w-20 rotate-12 [--draw-delay:0.2s] md:w-16 lg:w-24 xl:right-4 xl:w-32"
-      />
-      <TennisBallDoodle
-        draw="load"
-        className="absolute top-36 right-20 w-7 -rotate-12 [--draw-delay:0.5s] md:right-12 lg:top-44 lg:right-24 lg:w-8 xl:top-60 xl:right-44 xl:w-10"
+        className="absolute top-0 right-0 w-20 rotate-3 [--draw-delay:0.2s] md:w-16 lg:w-24 xl:right-2 xl:w-32"
       />
       <RubiksCubeDoodle
         draw="load"
-        className="absolute top-52 right-1 w-16 -rotate-6 [--draw-delay:0.7s] lg:top-64 lg:w-20 xl:top-80 xl:right-0 xl:w-24"
+        className="absolute top-44 right-3 w-16 -rotate-6 [--draw-delay:0.5s] md:top-36 md:right-1 md:w-14 lg:top-52 lg:right-2 lg:w-18 xl:top-64 xl:right-8 xl:w-22"
       />
     </div>
   )
