@@ -13,6 +13,7 @@ const CAR = findProject('race-car')
 // The main event: the car driving, with its results beside it.
 function CarFeature() {
   if (!CAR) return null
+  const stats = CAR.homeStats ?? CAR.stats
 
   return (
     <section id="car" className="mx-auto max-w-5xl scroll-mt-20 px-6 pb-28">
@@ -34,9 +35,9 @@ function CarFeature() {
         )}
         <div>
           <p className="max-w-2xl text-xl leading-relaxed text-base-content/80">{CAR.summary}</p>
-          {CAR.stats && (
+          {stats && (
             <div className="mt-8">
-              <ProjectStats stats={CAR.stats} stacked={Boolean(CAR.loop)} />
+              <ProjectStats stats={stats} stacked={Boolean(CAR.loop)} />
             </div>
           )}
           <div className="mt-10 flex flex-wrap gap-4">

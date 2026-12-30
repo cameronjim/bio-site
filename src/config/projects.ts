@@ -70,6 +70,8 @@ export interface Project {
   sections?: ProjectSection[]
   writeup?: string[]
   stats?: ProjectStat[]
+  // Shorter take on `stats` for the home page, where people skim.
+  homeStats?: ProjectStat[]
   stack: string[]
   art: ProjectArt
   repo?: string
@@ -125,6 +127,23 @@ export const PROJECTS: Project[] = [
         value: 'Testing',
         label:
           'I checked the wiring with a multimeter and verified signals between systems. Software policies are always tested in simulation before they physically run. 6000+ automated tests catch regression issues before every new iteration.',
+      },
+    ],
+    homeStats: [
+      {
+        value: 'Hardware',
+        label:
+          'I designed the electronics and custom CAD mounts, and built a Raspberry Pi Pico safety board that cuts the motor and steering signals.',
+      },
+      {
+        value: 'Software',
+        label:
+          'Consists of a ROS 2 stack in C++ and Python. An ML policy uses 2 neural networks to choose physics-optimized speed and steering, plus a lap optimizer that brings lap times down.',
+      },
+      {
+        value: 'Testing',
+        label:
+          'I did multimeter and digital signal verification. I also have a pipeline with 6000+ automated tests.',
       },
     ],
     sections: [
