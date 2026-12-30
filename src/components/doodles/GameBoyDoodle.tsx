@@ -13,9 +13,6 @@ function GameBoyDoodle(props: DoodleProps) {
       />
       <path pathLength="1" d="M31 29 H89 V75 H31 Z" />
       <circle pathLength="1" cx="24.5" cy="50" r="2" />
-      {/* tiny scene on the screen: hills and a sun */}
-      <path pathLength="1" d="M33 70 Q46 56 58 66 Q70 54 87 68" strokeWidth="1.8" />
-      <circle pathLength="1" cx="76" cy="40" r="5" strokeWidth="1.8" />
       <path pathLength="1" d="M22 120 H34 V110 H46 V122 H56 V134 H46 V144 H34 V134 H22 Z" />
       <circle pathLength="1" cx="80" cy="126" r="8.5" />
       <circle pathLength="1" cx="99" cy="115" r="8.5" />

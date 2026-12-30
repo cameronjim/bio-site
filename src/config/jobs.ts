@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
     location: 'Vancouver, BC',
     role: 'QA Software Engineer (Co-op)',
     period: 'May – Dec 2026',
-    summary: 'Performance, end-to-end, API, and manual test suites.',
+    summary: 'Designed performance, end-to-end, API, and manual test suites.',
     stack: ['k6', 'Playwright', 'C#', 'JavaScript'],
     highlights: [
       'Built k6 performance testing suites to catch latency and throughput regressions before they reach production',

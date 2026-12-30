@@ -2,25 +2,33 @@ import headshot from '../../assets/headshot.jpeg'
 import SketchButton from '../sketch/SketchButton'
 import Tape from '../sketch/Tape'
 import RaceCarDoodle from '../doodles/RaceCarDoodle'
+import RubiksCubeDoodle from '../doodles/RubiksCubeDoodle'
+import TennisDoodle from '../doodles/TennisDoodle'
 
 const LINK_CLASS = 'decoration-primary decoration-wavy underline-offset-4 hover:underline'
 
 function HeroPhoto() {
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 text-base-content">
-      <figure className="relative w-48 rotate-3 bg-base-100 p-3 shadow-md sm:w-60">
-        <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
-        <img
-          src={headshot}
-          alt="Cameron Jim"
-          width={618}
-          height={640}
-          className="aspect-square w-full object-cover"
-        />
-        <figcaption className="mt-2 text-center font-scrawl text-xl">
-          UBC men&apos;s tennis captain
-        </figcaption>
-      </figure>
+      <div className="flex items-center gap-5 lg:gap-7">
+        <figure className="relative w-48 shrink-0 rotate-3 bg-base-100 p-3 shadow-md lg:w-60">
+          <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-6" />
+          <img
+            src={headshot}
+            alt="Cameron Jim"
+            width={618}
+            height={640}
+            className="aspect-square w-full object-cover"
+          />
+          <figcaption className="mt-2 text-center font-scrawl text-xl">
+            UBC men&apos;s tennis captain
+          </figcaption>
+        </figure>
+        <div className="flex w-20 flex-col items-center gap-6 lg:w-28">
+          <TennisDoodle draw="load" className="w-full [--draw-delay:0.2s]" />
+          <RubiksCubeDoodle draw="load" className="w-4/5 rotate-6 [--draw-delay:0.5s]" />
+        </div>
+      </div>
       <RaceCarDoodle draw="load" className="hidden w-64 [--draw-delay:0.3s] md:block" />
     </div>
   )

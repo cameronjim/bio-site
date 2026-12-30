@@ -8,7 +8,7 @@ const EMULATOR = findProject('gameboy-emulator')
 // The second project, kept smaller than the car on purpose.
 function EmulatorFeature() {
   if (!EMULATOR) return null
-  const shot = EMULATOR.screenshots?.[0]
+  const shot = EMULATOR.screenshots?.find(({ caption }) => caption === 'Super Mario Bros')
 
   return (
     <section id="emulator" className="mx-auto max-w-5xl scroll-mt-20 px-6 pb-28">
