@@ -114,17 +114,17 @@ export const PROJECTS: Project[] = [
       {
         value: 'Hardware',
         label:
-          'I designed the mounting plates and camera holders, did the wiring, and built a safety board with a radio kill switch.',
+          'I designed the electrical architecture and the CAD models for custom mounts. I also built a safety system using a Raspberry Pi Pico, with firmware that cuts signals from reaching the motor and servo when the safety latch is active or the Jetson crashes.',
       },
       {
         value: 'Software',
         label:
-          'I wrote the driving code in C++ and Python on ROS 2, and trained a neural network to find the track from LiDAR.',
+          'A Jetson runs my ROS 2 stack in C++ and Python. I created a complex machine learning policy that utilizes 2 neural networks to output optimal speed and steering based on physics. This policy also includes a separate lap optimizer that decreases lap time.',
       },
       {
         value: 'Testing',
         label:
-          'I test in simulation, then with the wheels off the ground, then on the track. It has driven 20 laps in a row by itself.',
+          'I checked the wiring with a multimeter and verified signals between systems. Software policies are always tested in simulation before they physically run. 6000+ automated tests catch regression issues before every new iteration.',
       },
     ],
     sections: [
