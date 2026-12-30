@@ -165,7 +165,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'The kill switch',
         body: [
-          'The Jetson never talks to the motor or steering directly. Its commands go through the Pico, which only passes them on while my radio says go and the Jetson keeps sending a heartbeat signal.',
+          'The Jetson never controls the motor or steering directly. Its commands go through the Pico, which only passes them on while my radio says go and the Jetson keeps sending a heartbeat signal.',
           'I tested both with the wheels off the ground: I hit the radio kill with the motor spinning, then stopped the heartbeat mid-turn. The board cut the Jetson off both times.',
         ],
         figure: { src: carSafetySchematic, caption: 'Wiring of the safety board' },
