@@ -164,10 +164,9 @@ export const PROJECTS: Project[] = [
         figure: { src: carOverviewSchematic, caption: 'Power in red, signals in blue' },
       },
       {
-        title: 'The kill switch',
+        title: 'The safety system',
         body: [
-          'The Jetson never controls the motor or steering directly. Its commands go through the Pico, which only passes them on while my radio says go and the Jetson keeps sending a heartbeat signal.',
-          'I tested both with the wheels off the ground: I hit the radio kill with the motor spinning, then stopped the heartbeat mid-turn. The board cut the Jetson off both times.',
+          'The Jetson never controls the motor or steering servo directly. Its commands go through the Pico. The Pico only passes on these speed/steering signals while an external radio is on, but its kill switch is NOT active, AND the Pico is detecting a heartbeat signal from the Jetson.',
         ],
         figure: { src: carSafetySchematic, caption: 'Wiring of the safety board' },
       },
