@@ -153,6 +153,7 @@ export const PROJECTS: Project[] = [
           'This car can autonomously drive with several algorithms. I have implemented wall following, gap following, and pure pursuit heuristic algorithms.',
           'However, the complex machine learning policy I created is meant to be universally able to traverse any track and surpass these algorithms. The policy works by first taking in LiDAR scans (10x/sec) into the first neural network, which outputs the middle of the track and its width for the upcoming 3 meters.',
           'Then, a planner tries ~500 combinations of steering/speed. For each one, it uses a physics model (neural net) to predict where the car would be over the next 1.5 seconds. The planner throws out potential routes that would crash, and scores the rest on progress and safety. Finally, it blends the best scoring steering/speed outputs into one command. This repeats 50 times/second.',
+          'Lastly, this policy also performs lap optimization. Lap counting is done with computer vision, by calculating image similarity (dot products) to track its position. After each lap, the optimizer solves for the best racing line and speed within the car’s limits, while also penalizing curvature changes. It feeds the line and speed back into the planner, which then scores each combination higher the closer it stays to the racing line and target speed.',
         ],
       },
       {
