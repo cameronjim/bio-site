@@ -150,9 +150,9 @@ export const PROJECTS: Project[] = [
       {
         title: 'How it drives',
         body: [
-          'The car does not follow a saved map. Ten times a second, a LiDAR scan goes into the first neural network, which works out where the middle of the track is and how wide it is for the next 3 metres.',
-          'A planner then tries about 500 combinations of steering and speed. For each one, it uses physics and the second neural network to predict where the car would be over the next 1.5 seconds. It throws out the ones that crash, scores the rest on progress and safety, and blends the best into one command. It repeats this 50 times a second, so the plan is always fresh.',
-          'A camera spots the start line to count laps. After each clean lap, the lap optimizer lets the car go a little faster. In one 20-lap run, the first lap took 26.7 seconds and the best took 20.7.',
+          'This car can autonomously drive with several algorithms. I have implemented wall following, gap following, and pure pursuit heuristic algorithms.',
+          'However, the complex machine learning policy I created is meant to be universally able to traverse any track and surpass these algorithms. The policy works by first taking in LiDAR scans (10x/sec) into the first neural network, which outputs the middle of the track and its width for the upcoming 3 meters.',
+          'Then, a planner tries ~500 combinations of steering/speed. For each one, it uses a physics model (neural net) to predict where the car would be over the next 1.5 seconds. The planner throws out potential routes that would crash, and scores the rest on progress and safety. Finally, it blends the best scoring steering/speed outputs into one command. This repeats 50 times/second.',
         ],
       },
       {
