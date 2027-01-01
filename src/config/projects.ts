@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'How it is wired',
         body: [
-          'One battery feeds three supplies. The motor runs straight from the pack, the Jetson gets a steady 12 V, and the safety board and steering get their own 5 V. That way, a dip on one is less likely to take down the others.',
+          'A 3S battery connects to a UBEC, a VESC, and a buck-boost converter. The UBEC converts down to 5V for the safety system’s perfboard, which also powers the steering servo. The VESC supplies current to the motor based on throttle signals from the safety board, and the buck-boost supplies a steady 12V to the Jetson.',
         ],
         figure: { src: carOverviewSchematic, caption: 'Power in red, signals in blue' },
       },
