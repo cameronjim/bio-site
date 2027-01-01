@@ -171,9 +171,9 @@ export const PROJECTS: Project[] = [
         figure: { src: carSafetySchematic, caption: 'Wiring of the safety board' },
       },
       {
-        title: 'The parts I designed',
+        title: 'CAD models',
         body: [
-          'I designed the platform that carries the electronics in Onshape. Two plates lock together with dovetail joints, studs fit into the square holes, and each camera has its own hinged holder.',
+          'I designed various different models that hold the electronics using Onshape and 3D printed with a Bambu A1 Mini.',
         ],
         gallery: [
           { src: carMainPlate, caption: 'Main base plate' },
